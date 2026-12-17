@@ -209,7 +209,7 @@ window.MKLines = (function () {
      * so redrawing it every frame while a dropdown opens costs next to nothing.
      * Drawn in whole device pixels so the pieces meet without seams.
      */
-    const SHADE = 0.68, FALL = 90;
+    const SHADE = 0.88, FALL = 90; // how solid the dark area behind the text is (1 = fully solid)
     const shadeRGB = `${parseInt(bg.slice(1, 3), 16)},${parseInt(bg.slice(3, 5), 16)},${parseInt(bg.slice(5, 7), 16)}`;
     const fadeStops = (g) => {
       for (let i = 0; i <= 10; i++) {

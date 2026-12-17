@@ -184,8 +184,8 @@ window.MKWave = (function () {
 
           // brightness follows the swell; the dent only dims dots slightly (they never vanish)
           const qx = Math.max(0, bx - quiet.w, quiet.x0 - bx) / 220, qy = Math.max(0, by - quiet.h, quiet.y0 - by) / 220;
-          const q = Math.min(1, 0.28 + Math.hypot(qx, qy));
-          const a = Math.max(0.16, Math.min(1, (0.58 + swell * 0.24 + Math.max(-0.6, w) * 0.2) * q));
+          const q = Math.min(1, 0.18 + Math.hypot(qx, qy)); // 0.18: dots behind the text are dimmed to 18%
+          const a = Math.min(1, Math.max(0.16, 0.58 + swell * 0.24 + Math.max(-0.6, w) * 0.2) * q);
           const level = Math.min(LEVELS - 1, Math.floor(a * LEVELS));
           if (level < 1) continue;
           const size = h >= 0 ? DOT + Math.min(h, 3) * 0.45 : Math.max(DOT * 0.75, DOT + h * 0.08);
