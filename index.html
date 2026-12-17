@@ -107,9 +107,11 @@
 </head>
 <body>
   <div id="app"></div>
-  <script src="js/data.js"></script>
-  <script src="js/wave.js"></script>
-  <script src="js/wave-lines.js"></script>
+  <!-- ?v=… makes browsers fetch fresh copies instead of mixing a new page with cached old scripts.
+       Bump the number whenever anything in js/ changes. -->
+  <script src="js/data.js?v=3"></script>
+  <script src="js/wave.js?v=3"></script>
+  <script src="js/wave-lines.js?v=3"></script>
   <script>
     const S = window.SITE, { img, esc } = window.MK;
     const q = new URLSearchParams(location.search);
@@ -240,6 +242,7 @@
 
     function about() {
       document.title = "About · Alan Zhao";
+      const photos = [...S.gallery.left, ...S.gallery.right];
       shell(
         "about", "?", S.name,
         `<div class="intro">${S.aboutIntro.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
@@ -251,15 +254,15 @@
              }</dd></div>`).join("")}</dl>`).join("")}
          </div>
          <h2>photos</h2>
-         <div class="gallery">${[0, 1].map((side) => `<div>${S.gallery.map(([src, cap], i) => i % 2 !== side ? "" : `
-           <figure data-i="${i}"><img src="${img(src)}" alt="${esc(cap || "photo")}" loading="lazy" />${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`).join("")}</div>`).join("")}</div>
+         <div class="gallery">${[S.gallery.left, S.gallery.right].map((col) => `<div>${col.map(([src, cap]) => `
+           <figure data-i="${photos.findIndex((x) => x[0] === src)}"><img src="${img(src)}" alt="${esc(cap || "photo")}" loading="lazy" />${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`).join("")}</div>`).join("")}</div>
          <div class="lightbox" id="lightbox" role="dialog" aria-label="photo"><img alt="" /></div>`
       );
 
       // click a photo to see it large; click anywhere or press esc to close
       const box = document.getElementById("lightbox"), big = box.querySelector("img");
       app.querySelectorAll(".gallery figure").forEach((f) => f.addEventListener("click", () => {
-        const [src, cap] = S.gallery[+f.dataset.i];
+        const [src, cap] = photos[+f.dataset.i];
         big.src = img(src); big.alt = cap || "photo";
         box.classList.add("open");
       }));

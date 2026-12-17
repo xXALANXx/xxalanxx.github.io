@@ -12,6 +12,7 @@ Everything you'd want to change is in **`js/data.js`**: projects, experience, th
 
 - **Project or about photos:** put the file in `images/projects/<project>/` or `images/about/`, then add its path in `js/data.js`. Paths are case-sensitive on the live site.
 - **Resume:** replace `Alan_Zhao_Resume.pdf` (same name).
+- **After changing anything in `js/`:** bump the `?v=` number on the three `<script>` lines at the bottom of `index.html`, so visitors' browsers load the new version instead of a cached old one.
 
 ## Files
 
