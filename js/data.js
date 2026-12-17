@@ -50,8 +50,8 @@ window.SITE = {
   gallery: {
     left: [
       ["images/about/league-master.webp", ""],
-      ["images/about/friend-store.webp", ""],
       ["images/about/eva-kyoto.webp", ""],
+      ["images/about/friend-store.webp", ""],
       ["images/about/show-blue.webp", "panchiko · june 3, 2025"],
       ["images/about/show-citizen.png", "citizen · august 25, 2026"],
       ["images/about/show-ilesoniq.webp", "île soniq, montreal · 2026"]
@@ -60,8 +60,8 @@ window.SITE = {
       ["images/about/beach-sitting.webp", ""],
       ["images/about/beach-standing.webp", ""],
       ["images/about/jojo.webp", ""],
-      ["images/about/friends-mall.webp", ""],
       ["images/about/painting.webp", ""],
+      ["images/about/friends-mall.webp", ""],
       ["images/about/show-red.webp", "the marías · august 6, 2024"]
     ]
   },
