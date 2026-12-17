@@ -2,34 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project | Engineering Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <title>Alan Zhao</title>
+  <!-- Old project links (project.html?id=...) forward to the matching page on the new site. -->
+  <meta http-equiv="refresh" content="0; url=./" />
+  <script>
+    const map = {
+      "skid-plate": "skid-plate",
+      "chaotic-pendulum": "pendulum",
+      "softwood-table": "table",
+      "model-house": "model-house",
+      "gripper-end-effector": "gripper"
+    };
+    const id = new URLSearchParams(location.search).get("id");
+    location.replace(map[id] ? "./?v=p&id=" + map[id] : "./?open=projects");
+  </script>
 </head>
-<body>
-  <header class="site-header">
-    <nav class="nav">
-      <a href="index.html" class="nav-logo">Alan Zhao</a>
-      <div class="nav-links">
-        <a href="index.html#about">About</a>
-        <a href="index.html#projects">Projects</a>
-      </div>
-    </nav>
-  </header>
-
-  <main class="project-page">
-    <div class="section-inner">
-      <a href="index.html#projects" class="back-link">&larr; All projects</a>
-      <article id="project-article">
-        <!-- Filled by project.js -->
-      </article>
-    </div>
-  </main>
-
-  <script src="projects-data.js"></script>
-  <script src="project.js"></script>
-</body>
+<body style="background:#0a0a09"></body>
 </html>

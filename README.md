@@ -1,36 +1,26 @@
-# Engineering Portfolio
+# alanzhao.ca
 
-A modern, static portfolio site with a main page (intro + project overview) and individual project pages with details and images.
+Personal engineering portfolio. Plain HTML, CSS and JavaScript: no build step, no installs.
 
-## Run locally
+## View it locally
 
-Open `index.html` in a browser (double-click or drag into a tab). Projects are loaded from `projects-data.js`, so no server is required. You can also serve the folder with e.g. `npx serve .` if you prefer.
+Double-click `index.html`.
 
-## Customize
+## Edit content
 
-1. **About section**  
-   Edit the hero in `index.html`: change "Your Name", the short intro text, and the label "Engineer & Builder".
+Everything you'd want to change is in **`js/data.js`**: projects, experience, the about page, the photo gallery and the links.
 
-2. **Contact**  
-   Update the email, LinkedIn, and GitHub links in the Contact section and footer in `index.html`.
+- **Project or about photos:** put the file in `images/projects/<project>/` or `images/about/`, then add its path in `js/data.js`. Paths are case-sensitive on the live site.
+- **Resume:** replace `Alan_Zhao_Resume.pdf` (same name).
 
-3. **Projects and images**  
-   - Edit `projects-data.js` (the array `window.PROJECTS_DATA`): add/remove projects; each project has `id`, `title`, `shortDesc`, `longDesc`, `tags`, `date`, `thumbnail`, `images` (array of paths or URLs), and optionally `links` (array of `{ label, url }` for design files).
-   - **Copy your project photos** into the folder that matches the project name under `images/projects/`:
-     - **Skid Plate** → `images/projects/Skid-Plate/`
-     - **Chaotic Triple Pendulum** → `images/projects/Chaotic-Triple-Pendulum/`
-     - **Custom Softwood Table** → `images/projects/softwood-table/`
-     - **Model House** → `images/projects/Model-House/`
-     - **Dual-Arm Gripper End Effector** → `images/projects/Dual-Arm-Gripper-End-Effector/`
-     See `images/projects/README.md` for the full list. Update the `images` and `thumbnail` paths in `projects-data.js` to match your filenames.
+## Files
 
-## Structure
+- `index.html`: every page (landing, project and experience pages, about), built from `js/data.js`
+- `js/wave.js`: the dots background
+- `js/wave-lines.js`: the lines background
+- `project.html`: forwards old `project.html?id=...` links to the new pages
+- `CNAME`: the custom domain
 
-- `index.html` — main page (intro, project grid with skills carousel, contact)
-- `project.html` — project detail page (used with `?id=project-id`)
-- `projects-data.js` — project data (inlined so the site works without a server)
-- `projects.json` — optional; same data for reference or tooling
-- `styles.css` — global styles
-- `main.js` — renders project grid and skills carousel on homepage
-- `project.js` — renders project detail page
-- `images/projects/` — put project images here (one folder per project recommended)
+## Publish
+
+Commit and push to `main` (GitHub Desktop: **Commit to main**, then **Push origin**). GitHub Pages updates alanzhao.ca about a minute later.

@@ -3,65 +3,276 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alan Zhao | Engineering Portfolio</title>
+  <title>Alan Zhao</title>
+  <meta name="description" content="Alan Zhao: Engineering Physics at McMaster. Mechanical design, projects and experience." />
+  <meta property="og:title" content="Alan Zhao" />
+  <meta property="og:description" content="Engineering Physics at McMaster · mechanical design" />
+  <meta property="og:url" content="https://alanzhao.ca/" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a0a09" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sans: "Geist", system-ui, -apple-system, sans-serif;
+      --mono: "Geist Mono", ui-monospace, monospace;
+      --bg: #0a0a09;
+      --ink: #ece8df;
+      --muted: #8f8b82;
+      --faint: #2a2926;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { background: var(--bg); color: var(--ink); font: 13px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    a:hover, button:hover { opacity: .6; }
+    .lc { text-transform: lowercase; }
+    .muted { color: var(--muted); }
+    .num, .y, .g { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+    /* ---------- landing ---------- */
+    .art { position: fixed; inset: 0; background: var(--bg) center / cover no-repeat; z-index: 0; }
+    .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #000a 0%, #0005 40%, #0000 70%); }
+    .art.empty::after { display: none; }
+    canvas.mesh { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    /* switch between the two backgrounds (kept while gathering feedback) */
+    .bgswitch { position: fixed; right: 20px; bottom: 16px; z-index: 2; font: 11px var(--mono, monospace); }
+    .bgswitch button { background: none; border: 0; padding: 4px 2px; color: inherit; font: inherit; cursor: pointer; }
+    .bgswitch button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    /* the text column sits in the middle of the screen */
+    .stage { position: relative; z-index: 1; min-height: 100vh; padding: 40px 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .col { width: 320px; }
+    .block + .block { margin-top: 36px; }
+
+    .item { display: grid; grid-template-columns: 1fr 24px; width: 100%; }
+    .item .g { text-align: right; }
+    button.item { background: none; border: 0; padding: 0; margin: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; text-transform: inherit; }
+    .toggle .g { display: inline-block; justify-self: end; transition: transform .3s ease; }
+    .toggle[aria-expanded="true"] .g { transform: rotate(90deg); }
+    .toggle[aria-expanded="true"] > span:first-child { color: var(--ink); }
+
+    .drop { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+    .drop.open { grid-template-rows: 1fr; }
+    .drop > .inner { overflow: hidden; visibility: hidden; transition: visibility 0s .35s; }
+    .drop.open > .inner { visibility: visible; transition: visibility 0s; }
+    .drop .list { padding: 4px 0 12px 14px; border-left: 1px solid var(--faint); margin: 4px 0 4px 2px; }
+    .row { display: grid; grid-template-columns: 1fr auto 20px; gap: 12px; }
+    .row.n { grid-template-columns: 24px 1fr auto 20px; }
+    .row .g { text-align: right; }
+    .sub { margin-top: 10px; }
+    .credit { margin-top: auto; padding-top: 48px; color: var(--muted); }
+
+    /* ---------- detail pages (plain black, no dots) ---------- */
+    .page { padding: 56px 64px 80px; }
+    .bar { display: flex; justify-content: space-between; margin-bottom: 40px; }
+    .content { max-width: 520px; margin-left: 18%; }
+    .content p { margin: 0 0 10px; }
+    .content .gt { position: relative; padding-left: 16px; }
+    .content .gt::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
+    .content h2 { font: 400 13px var(--sans); color: var(--muted); margin: 32px 0 8px; }
+    .content .nums { font-family: var(--mono); font-size: 12px; margin: 18px 0 10px; }
+    .content .nums span + span::before { content: " · "; color: var(--muted); }
+    .content .link { text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+    figure { margin: 0 0 28px; }
+    figure img { width: 100%; display: block; background: #151513; }
+    figcaption { color: var(--muted); margin-top: 6px; }
+    .imgs { margin-top: 36px; }
+
+    /* about page */
+    .intro p { margin: 0 0 14px; max-width: 46ch; }
+    /* hanging indent: the heading sits on its own line and the list starts where the word ends */
+    .hang { display: grid; grid-template-columns: auto 1fr; column-gap: .35em; }
+    .hang h2 { grid-column: 1; }
+    .hang .qa { grid-column: 2; }
+    .qa { margin: 0; }
+    .qa div { display: flex; align-items: baseline; gap: 8px; padding: 2px 0; }
+    .qa dt { color: var(--muted); white-space: nowrap; }
+    .qa .dots { flex: 1; border-bottom: 1px dotted var(--faint); transform: translateY(-4px); min-width: 16px; }
+    .qa dd { margin: 0; text-align: right; }
+    .gallery { columns: 2; column-gap: 10px; margin-top: 4px; }
+    .gallery figure { break-inside: avoid; margin: 0 0 10px; cursor: zoom-in; }
+    .gallery img { transition: opacity .2s; }
+    .gallery figure:hover img { opacity: .8; }
+    .lightbox { position: fixed; inset: 0; z-index: 10; background: #000e; display: none; align-items: center; justify-content: center; padding: 32px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    @media (max-width: 700px) {
+      .stage, .page { padding: 32px 22px; }
+      .col { width: 100%; max-width: 360px; }
+      .content { margin-left: 0; }
+    }
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav">
-<a href="#" class="nav-logo">Alan Zhao</a>
-        <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-      </div>
-    </nav>
-  </header>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/wave.js"></script>
+  <script src="js/wave-lines.js"></script>
+  <script>
+    const S = window.SITE, { img, esc } = window.MK;
+    const q = new URLSearchParams(location.search);
+    const v = q.get("v"), id = q.get("id");
+    const app = document.getElementById("app");
+    // glyphs: → stays on the site, ↗ leaves it
+    const go = `<span class="g">→</span>`;
+    const out = `<span class="g">↗</span>`;
+    const pad = (n) => String(n).padStart(2, "0");
 
-  <main>
-    <section id="about" class="hero">
-      <div class="hero-content">
-        <div class="hero-header">
-          <div class="hero-headshot">
-            <img src="images/headshot/Headshot.png" alt="Alan Zhao" onerror="this.style.display='none'; this.parentElement.style.display='none';" />
+    // ---------- landing ----------
+    function landing() {
+      const open = new Set((q.get("open") || "").split(",").filter(Boolean));
+      const a = S.art || {};
+      const artStyle = a.src ? ` style="background-image:url('${img(a.src)}')"` : "";
+      const feat = S.projects.filter((x) => !x.more);
+      const more = S.projects.filter((x) => x.more);
+      const projRow = (x) =>
+        `<a class="row n" href="?v=p&id=${x.id}"><span class="num">${pad(S.projects.indexOf(x) + 1)}</span><span>${esc(x.title)}</span><span class="y">${esc(x.year)}</span>${go}</a>`;
+      const expRow = (e) =>
+        `<a class="row" href="?v=x&id=${e.id}"><span>${esc(e.short)}</span><span class="y">${esc(e.year)}</span>${go}</a>`;
+      const section = (key, label, list) => `
+        <button class="item toggle" aria-expanded="${open.has(key)}" aria-controls="drop-${key}" data-key="${key}"><span>${label}</span>${go}</button>
+        <div class="drop${open.has(key) ? " open" : ""}" id="drop-${key}"><div class="inner"><div class="list">${list}</div></div></div>`;
+
+      app.innerHTML = `
+        <div class="art${a.src ? "" : " empty"}"${artStyle}></div>
+        <canvas class="mesh" id="mesh"></canvas>
+        <div class="stage">
+          <div class="col lc" id="col">
+            <div class="block">
+              <div>${esc(S.name)}</div>
+              <div class="muted">${esc(S.program)}, ${esc(S.school.replace(" University", ""))}</div>
+              <div class="muted">mechanical design</div>
+            </div>
+            <div class="block">
+              ${section("experience", "experience", S.experience.map(expRow).join(""))}
+              ${section("projects", "projects", feat.map(projRow).join("") + `<div class="sub muted">other</div>` + more.map(projRow).join(""))}
+              <a class="item" href="?v=about"><span>about me</span>${go}</a>
+            </div>
+            <div class="block">
+              <a class="item" href="${esc(S.resume)}" target="_blank" rel="noopener"><span>resume</span>${out}</a>
+              <a class="item" href="${esc(S.linkedin)}" target="_blank" rel="noopener"><span>linkedin</span>${out}</a>
+              <a class="item" href="mailto:${esc(S.email)}"><span>email</span>${out}</a>
+            </div>
           </div>
-          <div class="hero-text">
-            <p class="hero-label">Mechanical Engineer & Designer</p>
-            <h1 class="hero-title">Hi, I'm <span class="accent">Alan Zhao</span></h1>
+          ${a.credit ? `<div class="credit">${esc(a.credit)}</div>` : ""}
+        </div>`;
+
+      // dropdowns: toggle, and remember which are open so "back" returns to the same view
+      app.querySelectorAll(".toggle").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.key;
+          const nowOpen = btn.getAttribute("aria-expanded") !== "true";
+          btn.setAttribute("aria-expanded", nowOpen);
+          document.getElementById("drop-" + key).classList.toggle("open", nowOpen);
+          nowOpen ? open.add(key) : open.delete(key);
+          const url = open.size ? "?open=" + [...open].join(",") : location.pathname;
+          history.replaceState(null, "", url);
+        });
+      });
+
+      // background: dots (default) or ridgelines. ?bg=lines or the corner switch picks one; it's remembered.
+      const pick = q.get("bg");
+      if (pick === "lines" || pick === "dots") localStorage.setItem("mk-bg", pick);
+      const bgKind = localStorage.getItem("mk-bg") === "lines" ? "lines" : "dots";
+      const opt = (key, val, cur) => `<button data-k="${key}" data-v="${val}"${val === cur ? ' aria-pressed="true"' : ""}>${val}</button>`;
+      app.insertAdjacentHTML("beforeend", `
+        <div class="bgswitch muted">${opt("mk-bg", "dots", bgKind)} / ${opt("mk-bg", "lines", bgKind)}</div>`);
+      app.querySelectorAll(".bgswitch button").forEach((b) => b.addEventListener("click", () => {
+        localStorage.setItem(b.dataset.k, b.dataset.v);
+        location.reload();
+      }));
+
+      // dim the area behind the text column, and move/grow it as lists open
+      const engine = bgKind === "lines" ? MKLines : MKWave;
+      const mesh = engine.start(document.getElementById("mesh"), { quiet: quietFor(), bg: "#0a0a09" });
+      window.meshState = mesh;
+      const col = document.getElementById("col");
+      function quietFor() {
+        const r = document.getElementById("col").getBoundingClientRect();
+        // x0/y0: left/top edge, w/h: right/bottom edge of the area to dim
+        return { x0: r.left - 30, y0: r.top - 30, w: r.right + 30, h: r.bottom + 30 };
+      }
+      new ResizeObserver(() => mesh.setQuiet(quietFor())).observe(col);
+      window.addEventListener("resize", () => mesh.setQuiet(quietFor()));
+    }
+
+    // ---------- detail pages ----------
+    function shell(title, back, sub, inner, num) {
+      app.innerHTML = `
+        <div class="page">
+          <div class="bar lc">
+            <div><div>${num ? `<span class="num">${num}</span>&nbsp;&nbsp;` : ""}${title}</div><div class="muted">${esc(sub)}</div></div>
+            <a href="${back}">← back</a>
           </div>
-        </div>
-        <p class="hero-desc">
-          I'm a mechanical engineering student at McMaster University with a focus on design, FEA, and
-          hands-on fabrication. I take projects from concept to prototype, working through CAD, analysis, machining, and
-          assembly with attention to performance, safety, and manufacturability.
-        </p>
-        <p class="hero-contact">
-          <a href="mailto:zhaoa59@mcmaster.ca">zhaoa59@mcmaster.ca</a>
-          <span class="hero-contact-sep">·</span>
-          <a href="https://www.linkedin.com/in/alanzhao0/" target="_blank" rel="noopener">LinkedIn</a>
-        </p>
-        <a href="#projects" class="btn btn-primary">View projects</a>
-      </div>
-      <div class="hero-visual">
-        <img src="images/header/McMaster-University-Sign.jpg" alt="McMaster University" class="hero-image" onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');" />
-      </div>
-    </section>
+          <div class="content">${inner}</div>
+        </div>`;
+      window.scrollTo(0, 0);
+    }
 
-    <section id="projects" class="projects-section">
-      <div class="section-inner">
-        <h2 class="section-title">Projects</h2>
-        <p class="section-subtitle">Click any project for full story, methodology, and images.</p>
-        <div id="project-grid" class="project-grid">
-          <!-- Filled by main.js -->
-        </div>
-      </div>
-    </section>
+    function project(p) {
+      document.title = p.title + " · Alan Zhao";
+      const nums = p.stats.filter(([, val]) => /\d/.test(val));
+      shell(
+        esc(p.title), "?open=projects", `${p.year} · ${p.context}`,
+        `<p class="gt">${esc(p.summary)}</p>
+         <p class="gt">my part: ${esc(p.owned.charAt(0).toLowerCase() + p.owned.slice(1))}</p>
+         ${nums.length ? `<div class="nums">${nums.map(([k, val]) => `<span>${esc(val)} ${esc(k.toLowerCase())}</span>`).join("")}</div>` : ""}
+         <h2>notes</h2>
+         ${p.points.map((t) => `<p class="gt">${esc(t)}</p>`).join("")}
+         ${p.links ? `<h2>files</h2>${p.links.map(([l, u]) => `<p class="gt"><a class="link" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a> ↗</p>`).join("")}` : ""}
+         <div class="imgs">${p.images.map(([src, cap]) => `
+           <figure><img src="${img(src)}" alt="${esc(cap || p.title)}" loading="lazy" />${cap ? `<figcaption>${esc(cap.toLowerCase())}</figcaption>` : ""}</figure>`).join("")}</div>`,
+        pad(S.projects.indexOf(p) + 1)
+      );
+    }
 
-    </main>
+    function experience(e) {
+      document.title = e.org + " · Alan Zhao";
+      shell(
+        esc(e.short), "?open=experience", e.dates,
+        `<p class="gt">${esc(e.role)}</p>
+         <h2>what i did</h2>
+         ${e.points.map((t) => `<p class="gt">${esc(t)}</p>`).join("")}`
+      );
+    }
 
-  <script src="projects-data.js"></script>
-  <script src="main.js"></script>
+    function about() {
+      document.title = "About · Alan Zhao";
+      shell(
+        "about", "?", S.name,
+        `<div class="intro">${S.aboutIntro.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
+         <div class="hang">${S.qa.map((g, n) => `
+           <h2 style="grid-row:${2 * n + 1}">${esc(g.head)}</h2>
+           <dl class="qa" style="grid-row:${2 * n + 2}">${g.items.map(([qq, a, url]) => `
+             <div><dt>${esc(qq)}</dt><span class="dots"></span><dd>${
+               url ? `<a class="link" href="${esc(url)}" target="_blank" rel="noopener">${esc(a)}</a> ↗` : esc(a)
+             }</dd></div>`).join("")}</dl>`).join("")}
+         </div>
+         <h2>photos</h2>
+         <div class="gallery">${S.gallery.map(([src, cap], i) => `
+           <figure data-i="${i}"><img src="${img(src)}" alt="${esc(cap || "photo")}" loading="lazy" />${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`).join("")}</div>
+         <div class="lightbox" id="lightbox" role="dialog" aria-label="photo"><img alt="" /></div>`
+      );
+
+      // click a photo to see it large; click anywhere or press esc to close
+      const box = document.getElementById("lightbox"), big = box.querySelector("img");
+      app.querySelectorAll(".gallery figure").forEach((f) => f.addEventListener("click", () => {
+        const [src, cap] = S.gallery[+f.dataset.i];
+        big.src = img(src); big.alt = cap || "photo";
+        box.classList.add("open");
+      }));
+      box.addEventListener("click", () => box.classList.remove("open"));
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") box.classList.remove("open"); });
+    }
+
+    const P = S.projects.find((x) => x.id === id);
+    const E = S.experience.find((x) => x.id === id);
+    if (v === "p" && P) project(P);
+    else if (v === "x" && E) experience(E);
+    else if (v === "about") about();
+    else landing(); // also covers the old ?v=projects link
+  </script>
 </body>
 </html>
