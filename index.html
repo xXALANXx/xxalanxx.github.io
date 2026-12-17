@@ -90,8 +90,8 @@
     .qa dt { color: var(--muted); white-space: nowrap; }
     .qa .dots { flex: 1; border-bottom: 1px dotted var(--faint); transform: translateY(-4px); min-width: 16px; }
     .qa dd { margin: 0; text-align: right; }
-    .gallery { columns: 2; column-gap: 10px; margin-top: 4px; }
-    .gallery figure { break-inside: avoid; margin: 0 0 10px; cursor: zoom-in; }
+    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; margin-top: 4px; }
+    .gallery figure { margin: 0 0 10px; cursor: zoom-in; }
     .gallery img { transition: opacity .2s; }
     .gallery figure:hover img { opacity: .8; }
     .lightbox { position: fixed; inset: 0; z-index: 10; background: #000e; display: none; align-items: center; justify-content: center; padding: 32px; cursor: zoom-out; }
@@ -251,8 +251,8 @@
              }</dd></div>`).join("")}</dl>`).join("")}
          </div>
          <h2>photos</h2>
-         <div class="gallery">${S.gallery.map(([src, cap], i) => `
-           <figure data-i="${i}"><img src="${img(src)}" alt="${esc(cap || "photo")}" loading="lazy" />${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`).join("")}</div>
+         <div class="gallery">${[0, 1].map((side) => `<div>${S.gallery.map(([src, cap], i) => i % 2 !== side ? "" : `
+           <figure data-i="${i}"><img src="${img(src)}" alt="${esc(cap || "photo")}" loading="lazy" />${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`).join("")}</div>`).join("")}</div>
          <div class="lightbox" id="lightbox" role="dialog" aria-label="photo"><img alt="" /></div>`
       );
 

@@ -45,19 +45,14 @@ window.SITE = {
   ],
 
   // About page photo gallery: [path, caption]
+  // Two columns, filled in pairs: each line below is [left photo], then [right photo].
   gallery: [
-    ["images/about/beach-sitting.webp", ""],
-    ["images/about/beach-standing.webp", ""],
-    ["images/about/friend-store.webp", ""],
-    ["images/about/friends-mall.webp", ""],
-    ["images/about/eva-kyoto.webp", ""],
-    ["images/about/jojo.webp", ""],
-    ["images/about/painting.webp", ""],
-    ["images/about/show-blue.webp", "panchiko · june 3, 2025"],
-    ["images/about/show-red.webp", "the marías · august 6, 2024"],
-    ["images/about/show-citizen.png", "citizen · august 25, 2026"],
-    ["images/about/show-ilesoniq.webp", "île soniq, montreal · 2026"],
-    ["images/about/league-master.webp", ""]
+    ["images/about/league-master.webp", ""],     ["images/about/jojo.webp", ""],
+    ["images/about/beach-sitting.webp", ""],     ["images/about/painting.webp", ""],
+    ["images/about/beach-standing.webp", ""],    ["images/about/show-blue.webp", "panchiko · june 3, 2025"],
+    ["images/about/friend-store.webp", ""],      ["images/about/show-red.webp", "the marías · august 6, 2024"],
+    ["images/about/friends-mall.webp", ""],      ["images/about/show-citizen.png", "citizen · august 25, 2026"],
+    ["images/about/eva-kyoto.webp", ""],         ["images/about/show-ilesoniq.webp", "île soniq, montreal · 2026"]
   ],
 
   experience: [
